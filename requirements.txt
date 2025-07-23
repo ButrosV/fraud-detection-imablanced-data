@@ -1,0 +1,13 @@
+# Core tools
+pandas
+numpy 
+matplotlib
+seaborn
+scikit-learn
+imbalanced-learn
+ctgan
+jupyter
+ipykernel 
+
+# Python version
+python_version <= 3.6.15
