@@ -2,10 +2,56 @@
 ***
 
 ## Task
-TODO - What is the problem? And where is the challenge?
+Enhance the classification performance in credit card fraud detection by utilizing cutting-edge data augmentation techniques. The primary objective is to address the challenges posed by imbalanced datasets, where fraudulent transactions are significantly outnumbered by genuine ones, leading to biased model predictions and reduced accuracy.
 
 ## Description
-TODO - How have you solved the problem?
+The proposed methodology includes data collection, preprocessing, and exploration of state-of-the-art data augmentation techniques.
+A variety of machine learning algorithms will be evaluated. The models will be trained on both the original imbalanced dataset and the augmented dataset, with performance evaluation using accuracy, precision, recall, F1 score, and area under the ROC curve.
+
+The project is divided int three main blocks:
+1. An analysis and preprocessing of the dataset (`notebooks/dataset_analysis.ipynb`):
+    - Conduct Exploratory Data Analysis of source data (Get data, EDA).
+    - Prepare data for use in prediction models (preprocess and split data, feature engineering).
+    - Data preparation has different logic depending on whether downstream tree based or linear models are used.
+2. Model performance assessment without input data augmentation (`notebooks/a_fool_fraud_tradi.ipynb`)
+    - Evaluate performances of Logistic Regression, Random Forest, SVM, and XBGoost models on imbalanced dataset. 
+3. Model performance assessment with input data augmentationA prediction model (`notebooks/a_fool_fraud_data_augmentation.ipynb`).
+    - Apply SMOTE, ADASYN, and GAN augmentation to the dataset.
+    - Evaluate performances of Logistic Regression, Random Forest, SVM, and XBGoost models on augmented dataset.
+
+Project has the following file structure:
+```bash
+.
+│   .gitignore
+│   README.md
+│   requirements.txt
+│
+├───data
+│       creditcard.csv
+│       eng_basic.csv
+│       prepr_basic.csv
+│       test_eng_linear.csv
+│       test_idx.csv
+│       train_eng_linear.csv
+│       train_idx.csv
+│       train_prepr_linear.csv
+│
+├───notebooks
+│       a_fool_fraud_data_augmentation.ipynb
+│       a_fool_fraud_tradi.ipynb
+│       dataset_analysis.ipynb
+│
+│
+└───visualizations
+        bic_aic_for_GMM_ncomp_sel.png
+        correlations.png
+        target_distributions_linear_prep.png
+        target_distributions_raw.png
+        time_amount_distr_raw.png
+        V_distributions_raw.png
+        V_main_descriptive.png
+```
+
 
 ## Installation
 1. 1. Clone entire project: 
@@ -41,6 +87,7 @@ Python version:
 - python_version <= 3.6.15
 
 ## Usage
+Running notebooks, especially `dataset_analysis.ipynb` will create new folders and save files in your project directory according to project structure above. 
 To run the notebook, use ipython:
 ```bash
 dataset_analysis.ipynb
@@ -68,7 +115,7 @@ http://web-XXXXXXXXX.docode.XX.qwasar.io/
 
 5. Open notebook of interest in jupyter notebook.
 6. run all cells sequentially:
-    - Make sure to run hepler function random_color(), otherwise graph plotting function may produce errors.
+    - Make sure to run helper function random_color(), otherwise graph plotting function may produce errors.
 
 ### The Core Team
 Pēteris
