@@ -87,7 +87,8 @@ Python version:
 - python_version <= 3.6.15
 
 ## Usage
-Running notebooks, especially `dataset_analysis.ipynb` will create new folders and save files in your project directory according to project structure above. 
+- Running notebooks, especially `dataset_analysis.ipynb` will create new folders and save files in your project directory according to project structure above. 
+- Subsequent `a_fool_fraud_tradi.ipynb` and `a_fool_fraud_data_augmentation.ipynb` will fail unless `dataset_analysis.ipynb` is run at least once before thus creating necessary `data` folder files.
 To run the notebook, use ipython:
 ```bash
 dataset_analysis.ipynb
