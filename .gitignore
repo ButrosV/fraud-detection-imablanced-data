@@ -8,10 +8,10 @@ __pycache__/
 *.pkl
 
 # Data
-# data/
+data/
 
-# Model / checkpoints
-# models/
+# Model
+models/
 
 # Visualizations
 visualizations/
