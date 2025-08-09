@@ -1,17 +1,16 @@
 *.csv
 .ipynb_checkpoints
-.gitignore
+# .gitignore
 __pycache__/
 .vscode/
-*test_pad.ipynb
-*test.py
 *.pkl
+local_paths.txt
 
 # Data
 data/
 
-# Model / checkpoints
+# Model
 models/
 
-# Pics
+# Visualizations
 visualizations/

@@ -87,6 +87,7 @@ Python version:
 - Running notebooks will create new folders and save files in your project directory according to project structure above. In total project may take up to 650 MB of disc space.
 - Subsequent `a_fool_fraud_tradi.ipynb` and `a_fool_fraud_data_augmentation.ipynb` will fail unless `dataset_analysis.ipynb` is run at least once before thus creating necessary `data` folder files.
 - **Warning** running notebooks may take considerable processing time due to the complex visualizations, data processing and model training. Especially the `a_fool_fraud_data_augmentation.ipynb` run may exceed an hour due fitting multiple augmentation calculations and training 12 models on 400k+ row dataset. 
+- **Warning** it is very likely that notebooks will nor run in Docode environment. Kernel keeps restarting. Likely due to memory limits. Please run project locally. 
 
 To access the jupyter notebook through the webserver:
 1. Use the following command:
