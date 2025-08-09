@@ -17,7 +17,7 @@ The project is divided int three main blocks:
     - Evaluate performances of Logistic Regression, Random Forest, SVM, and XBGoost models on imbalanced dataset. 
 3. Model performance assessment with input data augmentationA prediction model (`notebooks/a_fool_fraud_data_augmentation.ipynb`).
     - Apply SMOTE, ADASYN, and GAN augmentation to the dataset.
-    - Evaluate performances of Logistic Regression, Random Forest, SVM, and XBGoost models on augmented dataset.
+    - Evaluate performances of Logistic Regression, Random Forest, SVM, and XBGoost models on augmented datasets.
 
 Project has the following file structure:
 ```bash
@@ -35,6 +35,7 @@ Project has the following file structure:
 │       train_eng_linear.csv
 │       train_idx.csv
 │       train_prepr_linear.csv
+│       traditional_model_evaluation.csv
 │
 ├───notebooks
 │       a_fool_fraud_data_augmentation.ipynb
@@ -44,11 +45,7 @@ Project has the following file structure:
 │
 └───visualizations
         bic_aic_for_GMM_ncomp_sel.png
-        correlations.png
-        target_distributions_linear_prep.png
-        target_distributions_raw.png
-        time_amount_distr_raw.png
-        V_distributions_raw.png
+        [...]
         V_main_descriptive.png
 ```
 
@@ -87,18 +84,9 @@ Python version:
 - python_version <= 3.6.15
 
 ## Usage
-- Running notebooks, especially `dataset_analysis.ipynb` will create new folders and save files in your project directory according to project structure above. 
+- Running notebooks will create new folders and save files in your project directory according to project structure above. In total project may take up to 650 MB of disc space.
 - Subsequent `a_fool_fraud_tradi.ipynb` and `a_fool_fraud_data_augmentation.ipynb` will fail unless `dataset_analysis.ipynb` is run at least once before thus creating necessary `data` folder files.
-To run the notebook, use ipython:
-```bash
-dataset_analysis.ipynb
-```
-```bash
-a_fool_fraud_tradi.ipynb 
-```
-```bash
-a_fool_fraud_data_augmentation.ipynb 
-```
+- **Warning** running notebooks may take considerable processing time due to the complex visualizations, data processing and model training. Especially the `a_fool_fraud_data_augmentation.ipynb` run may exceed an hour due fitting multiple augmentation calculations and training 12 models on 400k+ row dataset. 
 
 To access the jupyter notebook through the webserver:
 1. Use the following command:
@@ -117,6 +105,16 @@ http://web-XXXXXXXXX.docode.XX.qwasar.io/
 5. Open notebook of interest in jupyter notebook.
 6. run all cells sequentially:
     - Make sure to run helper function random_color(), otherwise graph plotting function may produce errors.
+
+7. Clean up your directory from visualizations, data and model files (notebooks will remain). Run from project root:
+    - Linux/macOS:
+    ```bash
+    rm -rf data models visualizations
+    ```
+    - Windows PowerShell:
+    ```bash
+    Remove-Item -Recurse -Force data, models, visualizations
+    ```
 
 ### The Core Team
 Pēteris
