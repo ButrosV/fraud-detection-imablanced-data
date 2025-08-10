@@ -32,16 +32,25 @@ Project has the following file structure:
 │       prepr_basic.csv
 │       test_eng_linear.csv
 │       test_idx.csv
+│       traditional_model_evaluation.csv
 │       train_eng_linear.csv
 │       train_idx.csv
 │       train_prepr_linear.csv
-│       traditional_model_evaluation.csv
+│
+├───models
+│       ADASYN_RandomForest_eng.pkl
+│       ADASYN_XGBoost.pkl
+│       CTGAN_RandomForest_eng.pkl
+│       CTGAN_XGBoost.pkl
+│       eng_rf_tradi.pkl
+│       SMOTE_RandomForest_eng.pkl
+│       SMOTE_XGBoost.pkl
+│       XGB_tradi.pkl
 │
 ├───notebooks
 │       a_fool_fraud_data_augmentation.ipynb
 │       a_fool_fraud_tradi.ipynb
 │       dataset_analysis.ipynb
-│
 │
 └───visualizations
         bic_aic_for_GMM_ncomp_sel.png
@@ -87,14 +96,18 @@ Python version:
 - Running notebooks will create new folders and save files in your project directory according to project structure above. In total project may take up to 650 MB of disc space.
 - Subsequent `a_fool_fraud_tradi.ipynb` and `a_fool_fraud_data_augmentation.ipynb` will fail unless `dataset_analysis.ipynb` is run at least once before thus creating necessary `data` folder files.
 - **Warning** running notebooks may take considerable processing time due to the complex visualizations, data processing and model training. Especially the `a_fool_fraud_data_augmentation.ipynb` run may exceed an hour due fitting multiple augmentation calculations and training 12 models on 400k+ row dataset. 
-- **Warning** it is very likely that notebooks will nor run in Docode environment. Kernel keeps restarting. Likely due to memory limits. Please run project locally. 
+- **Warning** it is very likely that notebooks will not run in Docode Jupyter notebook environment. Kernel crushes even when modest Gausian Mixture feature engineering is applied on 10% subset of data. Likely due to memory limits. Please run project locally or with reliable  cloud-based Jupyter notebook environment  (eg Google Colab or Kaggle). 
 
 To access the jupyter notebook through the webserver:
 1. Use the following command:
 ```bash
 jupyter notebook --no-browser
 ```
-
+1.1. or preferably run jupyter notebook from project root locally withj your python environment activated:
+```bash
+jupyter notebook
+```
+If this approach is used, jump next to step 5. 
 2. With the server running, use the following url to access the notebook:
 ```txt
 http://web-XXXXXXXXX.docode.XX.qwasar.io/
