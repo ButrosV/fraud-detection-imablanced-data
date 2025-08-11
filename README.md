@@ -1,4 +1,4 @@
-# Welcome to A Fool Fraud
+# Welcome to A Fool Fraud.
 ***
 
 ## Task
@@ -6,7 +6,7 @@ Enhance the classification performance in credit card fraud detection by utilizi
 
 ## Description
 The proposed methodology includes data collection, preprocessing, and exploration of state-of-the-art data augmentation techniques.
-A variety of machine learning algorithms will be evaluated. The models will be trained on both the original imbalanced dataset and the augmented dataset, with performance evaluation using accuracy, precision, recall, F1 score, and area under the ROC curve.
+A variety of machine learning algorithms will be evaluated. The models will be trained on both the original imbalanced dataset and the augmented dataset, with performance evaluation using Accuracy, Precision, Recall, F1 score, and Area under the ROC curve.
 
 The project is divided int three main blocks:
 1. An analysis and preprocessing of the dataset (`notebooks/dataset_analysis.ipynb`):
@@ -18,6 +18,7 @@ The project is divided int three main blocks:
 3. Model performance assessment with input data augmentationA prediction model (`notebooks/a_fool_fraud_data_augmentation.ipynb`).
     - Apply SMOTE, ADASYN, and GAN augmentation to the dataset.
     - Evaluate performances of Logistic Regression, Random Forest, SVM, and XBGoost models on augmented datasets.
+4. For overall conclusions see [project presentation](https://www.canva.com/design/DAGvq8rFFyk/UPxPel800iw-h9EkDhB7Kg/edit?utm_content=DAGvq8rFFyk&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton). More detailed considerations on EDA and pre-processing, model base-line performance and augmentation results can be found in respective notebooks.
 
 Project has the following file structure:
 ```bash
@@ -87,40 +88,26 @@ Core tools
 - ctgan
 - jupyter
 - ipykernel
-- xgboost
+- xgboost==1.5.0
 
 Python version:
 - python_version <= 3.6.15
 
 ## Usage
-- Running notebooks will create new folders and save files in your project directory according to project structure above. In total project may take up to 650 MB of disc space.
+- Running notebooks will create new folders and save files in your project directory according to project structure above. In total project may take up to 700 MB of disc space.
 - Subsequent `a_fool_fraud_tradi.ipynb` and `a_fool_fraud_data_augmentation.ipynb` will fail unless `dataset_analysis.ipynb` is run at least once before thus creating necessary `data` folder files.
 - **Warning** running notebooks may take considerable processing time due to the complex visualizations, data processing and model training. Especially the `a_fool_fraud_data_augmentation.ipynb` run may exceed an hour due fitting multiple augmentation calculations and training 12 models on 400k+ row dataset. 
-- **Warning** it is very likely that notebooks will not run in Docode Jupyter notebook environment. Kernel crushes even when modest Gausian Mixture feature engineering is applied on 10% subset of data. Likely due to memory limits. Please run project locally or with reliable  cloud-based Jupyter notebook environment  (eg Google Colab or Kaggle). 
+- **Warning** it is very likely that notebooks will not run in Qwasar's Docode Jupyter notebook environment. Kernel crushes even when modest Gausian Mixture feature engineering is applied on 10% subset of data. Likely due to memory limits. Please run project locally or with reliable  cloud-based Jupyter notebook environment (eg Google Colab or Kaggle). 
 
 To access the jupyter notebook through the webserver:
 1. Use the following command:
 ```bash
-jupyter notebook --no-browser
-```
-1.1. or preferably run jupyter notebook from project root locally withj your python environment activated:
-```bash
 jupyter notebook
 ```
-If this approach is used, jump next to step 5. 
-2. With the server running, use the following url to access the notebook:
-```txt
-http://web-XXXXXXXXX.docode.XX.qwasar.io/
-```
-3. Where replace `XXXXXXXXX` and `XX` with references to your DoCode session.
+2. Open notebook of interest in jupyter notebook.
+3. Run all cells sequentially.
 
-4. Use password: qwasar
-
-5. Open notebook of interest in jupyter notebook.
-6. run all cells sequentially:
-    - Make sure to run helper function random_color(), otherwise graph plotting function may produce errors.
-
-7. Clean up your directory from visualizations, data and model files (notebooks will remain). Run from project root:
+4. Clean up your directory from visualizations, data and model files (notebooks will remain). Run from project root:
     - Linux/macOS:
     ```bash
     rm -rf data models visualizations
