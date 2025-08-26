@@ -94,10 +94,10 @@ Python version:
 - python_version <= 3.6.15
 
 ## Usage
+- This project was developed with legacy python version 3.6.15. Thus running on updated python and required python packages may produce syntax errors.
 - Running notebooks will create new folders and save files in your project directory according to project structure above. In total project may take up to 700 MB of disc space.
 - Subsequent `a_fool_fraud_tradi.ipynb` and `a_fool_fraud_data_augmentation.ipynb` will fail unless `dataset_analysis.ipynb` is run at least once before thus creating necessary `data` folder files.
 - **Warning** running notebooks may take considerable processing time due to the complex visualizations, data processing and model training. Especially the `a_fool_fraud_data_augmentation.ipynb` run may exceed an hour due fitting multiple augmentation calculations and training 12 models on 400k+ row dataset. 
-- **Warning** it is very likely that notebooks will not run in Qwasar's Docode Jupyter notebook environment. Kernel crushes even when modest Gausian Mixture feature engineering is applied on 10% subset of data. Likely due to memory limits. Please run project locally or with reliable  cloud-based Jupyter notebook environment (eg Google Colab or Kaggle). 
 
 To access the jupyter notebook through the webserver:
 1. Use the following command:
@@ -118,7 +118,4 @@ jupyter notebook
     ```
 
 ### The Core Team
-Pēteris
-
-<span><i>Made at <a href='https://qwasar.io'>Qwasar SV -- Software Engineering School</a></i></span>
-<span><img alt='Qwasar SV -- Software Engineering School's Logo' src='https://storage.googleapis.com/qwasar-public/qwasar-logo_50x50.png' width='20px' /></span>
+Butros
